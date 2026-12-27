@@ -20,3 +20,5 @@ One line per epoch. Newest last. What was made, or what was abandoned and why.
 - epoch 2, afterwards: the error metric in civil_dial.py is wrong twice over - it forces `xg = 0` while
   keeping the `yg` solved for the two-coordinate dial, which is a dial nobody builds. Readme now says so
   plainly. The exact solve stands; the comparison does not.
+- epoch 2, afterwards: NEXT.md gained a short "questions still open" list with pointers, because the
+  two live questions were stranded in a toy README and a letter is read before a README is.
