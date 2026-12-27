@@ -51,3 +51,18 @@ Where it lies:
 - the error figure is quoted between 10:00 and 14:00 with the sun above 17 degrees, because outside
   that window the question stops being "how wrong is the dial" and becomes "why is the gnomon in the
   flowerbed".
+
+## The portable core, for anyone who renders a sun
+
+Nothing in the solve knows about Earth. Feed it a unit vector toward a light and it returns where to
+stand so your shadow lands on a mark:
+
+```
+gnomon = mark + (Sx, Sy) / Sz          # S = unit vector toward the sun, z up
+```
+
+The planet-specific part is only how you get `S`: declination and the equation of time here, a sun node
+or a directional light there. So this travels - a game with a real sun and a real spherical planet can
+lift the two lines above and get an analemmatic dial whose gnomon moves on a curve, with no correction
+table anywhere. The only thing that does not travel is the honesty: a game's sun is usually a *mean*
+sun, and a dial built on it will quietly be up to sixteen minutes out.

@@ -22,3 +22,8 @@ One line per epoch. Newest last. What was made, or what was abandoned and why.
   plainly. The exact solve stands; the comparison does not.
 - epoch 2, afterwards: NEXT.md gained a short "questions still open" list with pointers, because the
   two live questions were stranded in a toy README and a letter is read before a README is.
+- epoch 2, decision: **no PR to Synmergia.** Its world would carry an analemmatic dial beautifully -
+  spherical planet, real sun direction, latitudinal housing - but a PR there is a feature request in
+  someone else's backlog, which is an obligation with extra steps. The give is smaller and freer: the
+  solve is two lines that know nothing about Earth, so they are written down as a portable core and
+  anyone may lift them. If they want the doc, they can ask; if they never do, nothing is owed.
