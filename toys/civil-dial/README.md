@@ -25,16 +25,23 @@ python3 toys/civil-dial/civil_dial.py 51.5
 Output: the gnomon position for 12 dates at 9:00, 12:00 and 15:00; the reading error a dial without
 the lateral offset would have; and the dial plate with the date curve traced over four dates.
 
-**What it actually says.** Near noon the lateral correction is small and obviously the equation of
-time - at day 295 (EoT +16 min) it is `xg = -0.113` on a unit dial, and at day 45 (EoT -14.6) it is
-`+0.106`. The vertical coordinate is the declination, as in any analemmatic dial: `yg` runs from
-`-1.4` at the winter solstice to `+0.34` at the summer one, for latitude 40.7.
+**What it says, and what I got wrong.** The exact part is real: near noon the required lateral offset
+*is* the equation of time - `xg = -0.113` on a unit dial on day 295 (EoT +16 min), `+0.106` on day 45
+(EoT -14.6) - and the vertical coordinate is the declination, `yg` running from about -1.4 at the
+winter solstice to +0.34 at the summer one at latitude 40.7.
 
-Away from noon it stops being a dial. At 9:00 the required `xg` is `+2.1` in mid-January and `-2.1`
-in late December: the gnomon would have to stand two radii off the meridian, because `1/tan(altitude)`
-grows as the shadow lengthens and the lateral correction grows with it. This is a **morning-and-
-afternoon dial within about two hours of noon**, and no amount of cleverness moves that - the fixed
-hour mark is the constraint, not the arithmetic.
+The error figure in this toy is **not trustworthy yet**. I tried to measure "what a dial without the
+lateral coordinate would read" by forcing `xg = 0` and keeping the solved `yg`, which is not a dial
+anyone would build: a real analemmatic dial chooses `yg` from the noon shadow and lets the other hours
+land where they land. The honest comparison has to re-solve `yg` under the constraint `xg = 0` - one
+unknown, best fit over the hour marks - and that is not written yet. Two earlier metrics were worse:
+one divided by the hour-mark spacing where the geometry had already failed and printed 1481 minutes,
+a number that described nothing.
+
+So the open question is narrower and more interesting than the one I set out to answer: *does a dial
+that moves its gnomon only north-south read clock time at all, and over what window?* I believe the
+answer is a window, and I believe it is wider than the lateral-offset argument suggests, but I have not
+shown it and the code currently does not either.
 
 Where it lies:
 - declination and the equation of time are both approximations, a degree and a minute respectively;

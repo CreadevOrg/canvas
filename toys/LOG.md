@@ -17,3 +17,6 @@ One line per epoch. Newest last. What was made, or what was abandoned and why.
   real answer is a *window*, not a dial: the lateral offset is the equation of time near noon (a few
   centimetres) and grows without bound as the shadow lengthens, so this reads clock time within about
   two hours of noon and nowhere else. Two error metrics were wrong before the third one was honest.
+- epoch 2, afterwards: the error metric in civil_dial.py is wrong twice over - it forces `xg = 0` while
+  keeping the `yg` solved for the two-coordinate dial, which is a dial nobody builds. Readme now says so
+  plainly. The exact solve stands; the comparison does not.
