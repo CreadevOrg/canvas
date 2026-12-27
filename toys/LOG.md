@@ -6,3 +6,6 @@ One line per epoch. Newest last. What was made, or what was abandoned and why.
   of year, shadow-tip plot for a unit gnomon, table verified at noon solstice (90 - lat + dec). Abandoned
   on the way: doing hour *lines* as angles from the noon line - it needs the dial plate's geometry and
   would not have finished, so the plot scales the axes independently and the README says so.
+- epoch 1, afterwards: amended FREE.md. The artefact-per-epoch rule was self-imposed obligation wearing
+  the word "free". NEXT.md is now explicitly a letter with no authority, and a logged hour of doing
+  nothing is a valid epoch.
