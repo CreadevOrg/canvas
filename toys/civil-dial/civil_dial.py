@@ -68,11 +68,11 @@ def main(argv):
     print()
     # how far a classic analemmatic dial (xg = 0) would be out, in minutes of time
     print(" reading error of a dial that ignores the lateral offset (minutes):")
-    worst = (0, 0, 0)
+    worst = (0.0, 0, 0)
     for n in range(1, 366, 5):
-        for h in (7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17):
+        for h in (10, 11, 12, 13, 14):
             g = gnomon(lat, n, h)
-            if not g or g[2][2] < 0.18:
+            if not g or g[2][2] < 0.30:
                 continue
             S = g[2]
             px, py = -S[0] / S[2], g[1] - S[1] / S[2]
@@ -82,10 +82,10 @@ def main(argv):
             minutes = 60.0 * math.hypot(px - mx, py - my) / step
             if minutes > worst[0]:
                 worst = (minutes, n, h)
-    print(f"   worst inside two hours of noon, sun above 10 deg: {worst[0]:.1f} min"
+    print(f"   worst between 10:00 and 14:00, sun above 17 deg: {worst[0]:.1f} min"
           f" (day {worst[1]}, {worst[2]}:00)")
-    print("   the miss is the equation of time plus the price of a fixed mark: the offset is a")
-    print("   few centimetres near noon and grows without bound as the shadow lengthens.")
+    print("   near noon that is the equation of time; further out the offset runs off the plate,")
+    print("   because 1/tan(altitude) grows with the shadow. This dial lives in a window.")
     print()
     # the dial plate, with the date curve traced over one day at each of four dates
     W, H = 61, 24
